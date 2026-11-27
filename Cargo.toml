@@ -1,0 +1,21 @@
+[package]
+name = "wavelength"
+version = "0.1.0"
+edition = "2024"
+
+[features]
+default = ["websocket"]
+websocket = ["dep:async-tungstenite", "dep:serde_json"]
+
+[dependencies]
+gst = { package = "gstreamer", version = "0.25" }
+gst-app = { package = "gstreamer-app", version = "0.25" }
+clap = { version = "4.6", features = ["derive"] }
+socket2 = "0.6"
+tokio = { version = "1.54", features = ["macros", "rt-multi-thread", "net", "io-util", "signal", "sync"] }
+eyre = "0.6"
+tracing = "0.1"
+tracing-subscriber = "0.3"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", optional = true }
+async-tungstenite = { version = "0.35", optional = true, features = ["tokio-runtime"] }
